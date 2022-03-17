@@ -145,8 +145,10 @@ Enfin, supprimez le fichier d'archive téléchargé du système pour libérer de
 ```
 rm -f apache-maven-3.6.2-bin.tar.gz
 ```
+</div></div>
 
-</div></div>#### 5. Installation du projet Esup-SIscol
+
+#### 4. Installation du projet Esup-SIscol
 
 ESUP Stage dépend de ce module pour interroger le SI de scolarité (Apogée) et l'annuaire LDAP
 
@@ -159,7 +161,7 @@ Après installation, vous avez 2 URLs qui seront utilisés dans le fichier de co
 `# url du service Apogée`  
 `referentiel.ws.apogee_url=https://referentiel.monuniv.fr/apogee`
 
-#### 4. Installation Mariadb
+#### 5. Installation Mariadb
 
 L'installation et la sécurisation de votre base de donnée ne sont pas décrites dans cette documentation.
 
