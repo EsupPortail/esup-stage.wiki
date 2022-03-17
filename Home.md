@@ -85,13 +85,17 @@ sudo update-alternatives --config java
 
 Téléchargez Apache Maven depuis son site officiel ou utilisez la commande suivante pour télécharger Apache Maven 3.6.3.
 
-<div id="bkmrk-cd-%2Fopt-wget-https%3A%2F"><div><div>```shell
+<div id="bkmrk-cd-%2Fopt-wget-https%3A%2F"><div><div>
+
+```shell
 cd /opt wget https://www-eu.apache.org/dist/maven/maven-3/3.6.3/binaries/apache-maven-3.6.3-bin.tar.gz
 ```
 
 </div></div></div>Extraire maintenant l'archive téléchargée à l'aide de la commande suivante :
 
-<div id="bkmrk-sudo-tar-xzf-apache-"><div><div>```Shell
+<div id="bkmrk-sudo-tar-xzf-apache-"><div><div>
+
+```Shell
 sudo tar xzf apache-maven-3.6.3-bin.tar.gz sudo ln -s apache-maven-3.6.3 maven
 ```
 
@@ -99,20 +103,26 @@ sudo tar xzf apache-maven-3.6.3-bin.tar.gz sudo ln -s apache-maven-3.6.3 maven
 
 Définissez maintenant les variables d'environnement en créant un nouveau fichier /etc/profile.d/maven.sh
 
-<div id="bkmrk-sudo-vi-%2Fetc%2Fprofile"><div><div>```
+<div id="bkmrk-sudo-vi-%2Fetc%2Fprofile"><div><div>
+
+```
 sudo vi /etc/profile.d/maven.sh
 ```
 
 </div></div></div>et ajoutez le contenu suivant :
 
-<div id="bkmrk-export-m2_home%3D%2Fopt%2F"><div><div>```
+<div id="bkmrk-export-m2_home%3D%2Fopt%2F"><div><div>
+
+```
 export M2_HOME=/opt/maven
 export PATH=${M2_HOME}/bin:${PATH}
 ```
 
 </div></div></div>Chargez maintenant les variables d'environnement dans le shell actuel à l'aide de la commande suivante :
 
-<div id="bkmrk-sudo-chmod-%2Bx-%2Fetc%2Fp"><div><div>```
+<div id="bkmrk-sudo-chmod-%2Bx-%2Fetc%2Fp"><div><div>
+
+```
 sudo chmod +x /etc/profile.d/maven.sh<br></br>source /etc/profile.d/maven.sh
 ```
 
@@ -120,7 +130,9 @@ sudo chmod +x /etc/profile.d/maven.sh<br></br>source /etc/profile.d/maven.sh
 
 <p class="callout success">Apache Maven a été configuré avec succès sur votre système. Utilisez la commande suivante pour vérifier la version de Maven installé sur votre système.</p>
 
-<div id="bkmrk-mvn--version"><div><div>```
+<div id="bkmrk-mvn--version"><div><div>
+
+```
 mvn -version
 ```
 
@@ -128,7 +140,9 @@ mvn -version
 
 Enfin, supprimez le fichier d'archive téléchargé du système pour libérer de l'espace disque.
 
-<div id="bkmrk-rm--f-apache-maven-3"><div>```
+<div id="bkmrk-rm--f-apache-maven-3"><div>
+
+```
 rm -f apache-maven-3.6.2-bin.tar.gz
 ```
 
