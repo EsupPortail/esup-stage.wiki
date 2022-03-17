@@ -176,7 +176,7 @@ git clone https://sources.dauphine.psl.eu/scolarite/estage.git
 
 ### La base de donnée
 
-#### Création de la base et de l'utilisateur
+#### Création de la base et de l'utilisateur (adapté en changeant a minima 'password' par un vrai mot de passe)
 
 ```SQL
 CREATE DATABASE estage;
