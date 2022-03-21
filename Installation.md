@@ -171,7 +171,7 @@ La création de la base et d'un utilisateur sont décrit dans la partie [La base
 
 ```shell
 cd /opt
-git clone https://sources.dauphine.psl.eu/scolarite/estage.git
+git clone https://github.com/EsupPortail/esup-stage.git
 ```
 
 ### La base de donnée
