@@ -1,6 +1,3 @@
-ESUP SIScol
-=======================
-
 Cette application expose à l'application ESUP-STAGE des API REST (OPEN API - Swagger). Ainsi seule ESUP SIScol fait des accès au SI de l'établissement (Annuaire LDAP et Apogée).
 
 # Versions
