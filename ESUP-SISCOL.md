@@ -51,7 +51,7 @@ La troisième Partie
 		userscredential:
     		root:
       			username: root
-      			password: {password}
+      			password: un-super-mot-de-passe-a-remplacer-ici
 
 
 
