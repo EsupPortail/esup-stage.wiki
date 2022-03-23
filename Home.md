@@ -2,13 +2,20 @@
 
 ESUP STAGE est la refonte de l'application pStage. L'application a été complètement réécrite pour reprendre et améliorer les grandes et fonctionnalités : produire une convention de stage et ses avenants dans le cadre d'un processus de validation adapté. 
 
+
+Le projet est composé de 2 applications. L'application ESUP Stage dépend de l'application ESUP SIScol qui a pour fonction de se connecter à l'annuaire LDAP et au SI de Scolarité. Pour l'instant, l'application ESUP SIScol se connecte au Web Service Apogée et dépend donc du fonctionnement du WebService Apogée pour récupérer les informations de scolarité de l'étudiant.
+
+
 GitHub
 
 <https://github.com/EsupPortail/esup-stage>
 
 <https://github.com/EsupPortail/esup-siscol>
 
-Documentation
+Documentation d'installation
+
+* [Prérequis](Prérequis) 
+* [EUP STAGE](EUP STAGE) 
 
 
  
