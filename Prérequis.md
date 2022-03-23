@@ -142,10 +142,9 @@ La création de la base et d'un utilisateur sont décrit dans la partie [La base
 #### 5. Installation du projet Esup-SIscol
 
 ESUP Stage dépend de ce module pour interroger le SI de scolarité (Apogée) et l'annuaire LDAP
+* Le projet est hébergé ici : [https://github.com/EsupPortail/esup-siscol](https://github.com/EsupPortail/esup-siscol)
+* La procédure d'installation [ESUP-SISCOL](ESUP-SISCOL)
 
-Le projet est hébergé ici : [https://github.com/EsupPortail/esup-siscol](https://github.com/EsupPortail/esup-siscol)
-
-La procédure d'installation [ESUP-SISCOL](ESUP-SISCOL)
 
 Après installation, vous avez 2 URLs qui seront utilisés dans le fichier de configuration d'ESUP-STAGE ([voir plus bas](#bkmrk-modifcation-du-fichi)) :
 
