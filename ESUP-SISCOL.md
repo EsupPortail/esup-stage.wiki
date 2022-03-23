@@ -38,7 +38,7 @@ La première partie LDAP : renseigner les paramtères LDAP
 
 La deuxiéme  partie  concerne les urls APOGEE
 
-	  administratifMetier: http://ws.uni.fr:8080/aws/services/AdministratifMetier
+      administratifMetier: http://ws.uni.fr:8080/aws/services/AdministratifMetier
       tudiantMetier: http://ws.uni.fr:8080/aws/services/EtudiantMetier
       pedagogiqueMetier: http://ws.uni.fr:8080/aws/services/PedagogiqueMetier
       geographieMetier: http://ws.uni.fr:8080/aws/services/GeographieMetier
@@ -72,7 +72,7 @@ mvn install
 
 # Overview
 
-Pour éxecuter le projet en mode développement il suffit de le lancer  avec la commande : 
+Pour exécuter le projet en mode développement il suffit de le lancer  avec la commande : 
 
 ```bash
 cp application.yml.sample application.yml
@@ -119,16 +119,3 @@ Same strategy applies to Windows too, provided you switch `$HOME` to its equival
 # Deployment
 
 * TODO
-
-## Executable WAR
-
-```bash
-java -server  -noverify -Xmx2048M -jar target/apogee-0.0.1-SNAPSHOT.jar --spring.config.location=etc/apogee/conf/
-f/
-```
-
-## External
-
-Deploy the binary web application file `apogee.jar` after a successful build to a servlet container of choice.
-
-
