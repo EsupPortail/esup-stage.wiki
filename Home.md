@@ -15,7 +15,7 @@ GitHub
 Documentation d'installation
 
 * [Prérequis](Prérequis) 
-* [EUP STAGE](EUP STAGE) 
+* [EUP-STAGE](ESUP-STAGE) 
 
 
  
