@@ -1,3 +1,6 @@
+*Avant de lancer les installations, il est nécessaire d'installer un "écosystème" permettant de compiler, déployer et exécuter nos applications.*
+
+
 #### 1. Git
 
 Sur RHEL 8 / CentOS 8
