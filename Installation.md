@@ -18,13 +18,17 @@ apt-get install git
 
 #### 2. Java
 
-Installation java OpenJdk 11
+<p class="callout warning">Version de java minimale : Java OpenJdk 11 (seul cette version a été testé pour ESUP Stage)</p>
 
-##### Sous RHEL 8 / CentOS 8
+##### Installation java OpenJdk 11
+
+**Sous RHEL 8 / CentOS 8**
 
 ```wp-block-code
 sudo yum -y install  java-11-openjdk java-11-openjdk-devel
 ```
+
+Vérification de l'installation
 
 ```wp-block-code
 $ java -version
@@ -52,7 +56,7 @@ Appliquer cette commande pour charger vos variables et commencer à utiliser Jav
 source /etc/profile.d/java11.sh
 ```
 
-##### Sous Debian / Ubuntu
+**Sous Debian / Ubuntu**
 
 ```shell
 sudo apt update
@@ -67,11 +71,9 @@ java -version
 
 <p class="callout success">Cela devrait donner ceci :</p>
 
-```shell
-openjdk version "11.0.7" 2020-04-14
-OpenJDK Runtime Environment (build 11.0.7+10-post-Ubuntu-3ubuntu1)
-OpenJDK 64-Bit Server VM (build 11.0.7+10-post-Ubuntu-3ubuntu1, mixed mode, sharing)
-```
+`openjdk version "11.0.7" 2020-04-14`  
+`OpenJDK Runtime Environment (build 11.0.7+10-post-Ubuntu-3ubuntu1)`  
+`OpenJDK 64-Bit Server VM (build 11.0.7+10-post-Ubuntu-3ubuntu1, mixed mode, sharing)`
 
 <p class="callout info">Remarque : pour changer la version par défaut (en cas de version multiple)</p>
 
@@ -85,68 +87,52 @@ sudo update-alternatives --config java
 
 Téléchargez Apache Maven depuis son site officiel ou utilisez la commande suivante pour télécharger Apache Maven 3.6.3.
 
-<div id="bkmrk-cd-%2Fopt-wget-https%3A%2F"><div><div>
-
 ```shell
 cd /opt wget https://www-eu.apache.org/dist/maven/maven-3/3.6.3/binaries/apache-maven-3.6.3-bin.tar.gz
 ```
 
-</div></div></div>Extraire maintenant l'archive téléchargée à l'aide de la commande suivante :
+Extraire maintenant l'archive téléchargée à l'aide de la commande suivante :
 
-<div id="bkmrk-sudo-tar-xzf-apache-"><div><div>
-
-```Shell
+```shell
 sudo tar xzf apache-maven-3.6.3-bin.tar.gz sudo ln -s apache-maven-3.6.3 maven
 ```
 
-</div></div></div>##### Configuration des variables d'environnement
+##### Configuration des variables d'environnement
 
 Définissez maintenant les variables d'environnement en créant un nouveau fichier /etc/profile.d/maven.sh
 
-<div id="bkmrk-sudo-vi-%2Fetc%2Fprofile"><div><div>
-
-```
+```shell
 sudo vi /etc/profile.d/maven.sh
 ```
 
-</div></div></div>et ajoutez le contenu suivant :
+et ajoutez le contenu suivant :
 
-<div id="bkmrk-export-m2_home%3D%2Fopt%2F"><div><div>
-
-```
-export M2_HOME=/opt/maven
-export PATH=${M2_HOME}/bin:${PATH}
+```shell
+export M2_HOME=/opt/maven export PATH=${M2_HOME}/bin:${PATH}
 ```
 
-</div></div></div>Chargez maintenant les variables d'environnement dans le shell actuel à l'aide de la commande suivante :
+Chargez maintenant les variables d'environnement dans le shell actuel à l'aide de la commande suivante :
 
-<div id="bkmrk-sudo-chmod-%2Bx-%2Fetc%2Fp"><div><div>
-
+```shell
+sudo chmod +x /etc/profile.d/maven.sh
+source /etc/profile.d/maven.sh
 ```
-sudo chmod +x /etc/profile.d/maven.sh<br></br>source /etc/profile.d/maven.sh
-```
 
-</div></div></div>##### Vérifier la version de Maven
+##### Vérifier la version de Maven
 
 <p class="callout success">Apache Maven a été configuré avec succès sur votre système. Utilisez la commande suivante pour vérifier la version de Maven installé sur votre système.</p>
 
-<div id="bkmrk-mvn--version"><div><div>
-
-```
+```shell
 mvn -version
 ```
 
-</div></div></div>`Apache Maven 3.6.3 (cecedd343002696d0abb50b32b541b8a6ba2883f) Maven home: /opt/maven Java version: 11.0.6, vendor: Oracle Corporation, runtime: /usr/lib/jvm/java-11-openjdk-11.0.6.10-0.el8_1.x86_64 Default locale: en_US, platform encoding: UTF-8 OS name: "linux", version: "4.18.0-147.3.1.el8_1.x86_64", arch: "amd64", family: "unix"`
+`Apache Maven 3.6.3 (cecedd343002696d0abb50b32b541b8a6ba2883f) Maven home: /opt/maven Java version: 11.0.6, vendor: Oracle Corporation, runtime: /usr/lib/jvm/java-11-openjdk-11.0.6.10-0.el8_1.x86_64 Default locale: en_US, platform encoding: UTF-8 OS name: "linux", version: "4.18.0-147.3.1.el8_1.x86_64", arch: "amd64", family: "unix"`
 
 Enfin, supprimez le fichier d'archive téléchargé du système pour libérer de l'espace disque.
 
-<div id="bkmrk-rm--f-apache-maven-3"><div>
-
-```
+```shell
 rm -f apache-maven-3.6.2-bin.tar.gz
 ```
-</div></div>
-
 
 #### 4. Installation du projet Esup-SIscol
 
@@ -176,8 +162,7 @@ git clone https://github.com/EsupPortail/esup-stage.git
 
 ### La base de donnée
 
-#### Création de la base et de l'utilisateur 
-Il faut adapter en changeant a minima 'password' par un vrai mot de passe :
+#### Création de la base et de l'utilisateur
 
 ```SQL
 CREATE DATABASE estage;
@@ -272,7 +257,7 @@ mvn -Pdev -Dmaven.test.skip=true clean package
 
 Vous pouvez télécharger tomcat ici : [https://tomcat.apache.org/download-90.cgi](https://tomcat.apache.org/download-90.cgi)
 
-Nous considérons par exemple le chemin du repertoire tomcat ainsi : /opt/tomcat-esup-stage
+Nous considérons par exemple le chemin du répertoire tomcat ainsi : /opt/tomcat-esup-stage
 
 <p class="callout danger">Supprimer (ou déplacer une sauvegarde) votre répertoire /opt/tomcat-esup-stage/webapp/ROOT avant le déploiement </p>
 
@@ -297,8 +282,24 @@ Démarrage :
 /opt/tomcat-esup-stage/bin/startup.sh
 ```
 
-<p class="callout success">Bravo, l'installation est terminée !</p>
+<p class="callout success">Bravo, l'installation est terminée !  
+Vous pouvez y accéder sur http://localhost:8080</p>
 
-#### Lancement direct du war - en cours de debug
+<p class="callout info">Lancement direct du war (ne pas utiliser : en cours de debug)  
+java -jar /opt/estage/target/ROOT.war</p>
 
-java -jar /opt/estage/target/ROOT.war
+<p class="callout info">Dans le cas de l'utilisation d'un proxy (apache proxypass par exemple) il est conseillé d'utiliser le protocole AJP.</p>
+
+Exemple de configuration Apache :
+
+```
+<VirtualHost *:80>
+    ServerAdmin admin@monuniv.fr
+    ServerName esup-stage.monuniv.fr
+    DefaultType text/html
+    ProxyRequests off
+    ProxyPreserveHost On
+    ProxyPass / http://localhost:8080/
+    ProxyPassReverse / http://localhost:8080/
+</VirtualHost>
+```
