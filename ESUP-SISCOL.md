@@ -55,13 +55,13 @@ La troisième Partie
 
 
 
- il faut ajouter  la bonne dépendance ({mettre la version}) dans le pom.xml	 
+ il faut ajouter la bonne dépendance vers votre numéro de vesrion du client Apogée ex. 62070 au lieu de "version-ws-apogee-a-définir-ici" dans le pom.xml	 
 			
 				<dependency>
-						<groupId>gouv.education.apogee</groupId>
-						<artifactId>apo-webservices-client</artifactId>
-						<version>{mettre la version}</version>
-					</dependency>
+					<groupId>gouv.education.apogee</groupId>
+					<artifactId>apo-webservices-client</artifactId>
+					<version>version-ws-apogee-a-définir-ici</version>
+				</dependency>
 					
 Pour tester le bonne compilation.
 					
