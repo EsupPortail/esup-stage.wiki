@@ -1,5 +1,12 @@
 ### Prérequis
 
+Les [pérequis](Prérequis) sont les suivants sur votre serveur :
+1. Git
+2. Java OpenJdk 11
+3. Apache Maven
+4. Installation Mariadb
+5. Installation du projet Esup-SIscol (sur le même serveur ou sur un serveur dédié)
+
 
 ### Clonage du projet
 
