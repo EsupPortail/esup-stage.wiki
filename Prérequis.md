@@ -1,4 +1,4 @@
-*Avant de lancer les installations, il est nécessaire d'installer un "écosystème" permettant de compiler, déployer et exécuter nos applications.*
+*Avant de lancer les installations, il est nécessaire de mettre en place un "écosystème" permettant de compiler, déployer et exécuter nos applications.*
 
 
 #### 1. Git
