@@ -1,93 +1,150 @@
+# ESUP SISCOL
+
 Cette application expose à l'application ESUP-STAGE des API REST (OPEN API - Swagger). Ainsi seule ESUP SIScol fait des accès au SI de l'établissement (Annuaire LDAP et Apogée).
 
-# Versions
+### Versions
 
 - APOGEE `6.4.x`
 - JDK `11`, `8`
 - APOGEE WS `62031` ...`62070`
 
-# Installation du JAR client WS-APOGEE
+### Installation du JAR client WS-APOGEE
+
 *Avant de commencer l'installation, il faut vous procurer le client Web service Apogée soit auprès des collègues qui déploient Apogée dans votre établissement ou directement auprès de l'AMUE. Les WebServices Apogée doivent être installés selon les préconisations de l'AMUE et fonctionnelles sinon, il n'est pas nécessaire d'aller plus loin...*
 
-**Le jar client apo-webservices-client doit correspondre au web-service Apogée installé.**
-Votre fichier apo-webservices-client{mettre la version}.jar doit être installé ainsi :
+**Le jar client apo-webservices-client doit correspondre au web-service Apogée installé.** Votre fichier apo-webservices-client{mettre la version}.jar doit être installé ainsi :
 
-```bash
+```shell
 mvn install:install-file -Dfile=apo-webservices-client{mettre la version}.jar -DgroupId=gouv.education.apogee -DartifactId=apo-webservices-client -Dversion={mettre la version} -Dpackaging=jar
 ```
 
-# Clonage et installation
- 
-``` 
+### Clonage et installation
+
+```shell
+cd /opt
 git clone https://github.com/EsupPortail/esup-siscol.git esup-siscol
-cd esup-siscol/src/main/resources/
-cp application.yml.sample application.yml
-
-vim application.yml
-
 ```
-La première partie LDAP : renseigner les paramtères LDAP 
 
-	ldap:
-    	urls: 
-    		- ldap://ldap-paris.fr:389
-       username: uid=xxxx,ou=admins,dc=u-paris10,dc=fr
-       password: xxxx
-       base: dc=u-paris10,dc=fr
+Il faut ajouter la bonne dépendance vers votre numéro de version du client Apogée, ex. 62070 au lieu de "**version-ws-apogee-a-définir-ici**" dans le pom.xml.
 
+```XML
+<dependency>
+	<groupId>gouv.education.apogee</groupId>
+	<artifactId>apo-webservices-client</artifactId>
+	<version>version-ws-apogee-a-définir-ici</version>
+</dependency>
+```
 
-La deuxiéme  partie  concerne les urls APOGEE
+### Fichier de paramétrage
 
-      administratifMetier: http://ws.uni.fr:8080/aws/services/AdministratifMetier
-      tudiantMetier: http://ws.uni.fr:8080/aws/services/EtudiantMetier
-      pedagogiqueMetier: http://ws.uni.fr:8080/aws/services/PedagogiqueMetier
-      geographieMetier: http://ws.uni.fr:8080/aws/services/GeographieMetier
-      referentielMetier: http://ws.uni.fr:8080/aws/services/ReferentielMetier
-      offreFormationMetier: http://ws.uni.fr:8080/aws/services/OffreFormationMetier
+Nous allons créer un répertoire où nous placerons les fichiers de configurations de l'application esup-siscol :
 
-La troisième Partie
+```shell
+mkdir /etc/esup-siscol
+cp /opt/esup-siscol/src/main/resources/application.yml.sample /etc/esup-siscol/application.yml
+```
 
-	credential:
-		userscredential:
-    		root:
-      			username: root
-      			password: un-super-mot-de-passe-a-remplacer-ici
+##### Fichier /etc/esup-siscol/application.yml
 
+```YAML
+spring:
+ ldap:
+    urls: 
+    - ldap://ldap-paris.fr:389
+    username: uid=xxxx,ou=admins,dc=u-paris10,dc=fr
+    password: xxxx
+    base: dc=u-paris10,dc=fr
+ 
+springdoc:
+  version: '@springdoc.version@'
+  api-docs:
+    groups:
+      enabled: true
+  swagger-ui:
 
+    display-request-duration: true
+    groups-order: ASC
+    operationsSorter: method
+    disable-swagger-default-url: true
+    use-root-path: true
+    path: /swagger-ui.html
+    url: /api-docs.yaml 
+     
+server:
+  error:
+    include-exception: true
+    whitelabel:
+      enabled: true
+    path: /error.html
+    include-stacktrace: always
+   
+app:
+  ldap:
+    stringFilterTeacher: (|(eduPersonAffiliation=teacher)(eduPersonAffiliation=faculty))
+    stringFilterStudent: (eduPersonAffiliation=student)
+    stringFilterStaff: (eduPersonAffiliation=staff)
+    repoStringFilterStudent: (eduPersonAffiliation=student)
+    repoStringFilterStudentBySn: (&(eduPersonAffiliation=student)(sn={0}))
+    repoStringFilterStudentByUId: (&(eduPersonAffiliation=student)(uid={0}))
+    repoStringFilterStudentByNumEtu: (&(eduPersonAffiliation=student)(numlEtu={0}))
+    dnPeople: ou=people
+    
+  apogee:
+    startYearMonth: 09
+    startYearDay: 01
+    universityCode: UPN
+    urlService:
+      administratifMetier: http://wsapogee.monuniv.fr/aws/services/AdministratifMetier
+      etudiantMetier: http://wsapogee.monuniv.fr/aws/services/EtudiantMetier
+      pedagogiqueMetier: http://wsapogee.monuniv.fr/aws/services/PedagogiqueMetier
+      geographieMetier: http://wsapogee.monuniv.fr/aws/services/GeographieMetier
+      referentielMetier: http://wsapogee.monuniv.fr/aws/services/ReferentielMetier
+      offreFormationMetier: http://wsapogee.monuniv.fr/aws/services/OffreFormationMetier
+    
+credential:
+  userscredential:
+    root:
+      username: root
+      password: un-super-mot-de-passe-a-remplacer-ici
+      roles:
+        - ADMIN
+        - USER
+        - USER_APOGEE
+        - USER_LDAP
+  autorisation:
+    supann:
+      - USER_LDAP
+      - ADMIN
+    referentiel:
+      - USER_APOGEE
+      - ADMIN
+```
 
- il faut ajouter la bonne dépendance vers votre numéro de vesrion du client Apogée ex. 62070 au lieu de "version-ws-apogee-a-définir-ici" dans le pom.xml	 
-			
-				<dependency>
-					<groupId>gouv.education.apogee</groupId>
-					<artifactId>apo-webservices-client</artifactId>
-					<version>version-ws-apogee-a-définir-ici</version>
-				</dependency>
-					
-Pour tester le bonne compilation.
-					
-```bash
+Vous devez modifier en cohérence avec vos spécificités :
+
+- la section "LDAP"
+- la section "APOGEE" en indiquant vos URL côté serveur WebService Apogée (installé en général par les administrateurs techniques Apogée)
+- la section "credential" en modifiant votre mot de passe qui devra être renseigné aussi dans le fichier de configuration de l'application ESUP-STAGE
+
+### Compilation et génération du WAR
+
+Pour compiler le projet et générer le WAR dans le répertoire "./target/", lancez les commandes :
+
+```Shell
 mvn clean compile
 mvn install
 ```
 
-# Overview
+### Déploiement sur un serveur Tomcat :
 
-Pour exécuter le projet en mode développement il suffit de le lancer  avec la commande : 
+<p class="callout info">Si vous n'avez pas déjà installé votre serveur Tomcat, vous pouvez vous aider des prérequis de cette documentation.  
+L'application ESUP SIScol peut-être déployée sur un serveur Tomcat indépendant (même serveur ou sur un autre serveur) ou utilisé le même serveur Tomcat que l'application ESUP Stage.</p>
 
-```bash
-cp application.yml.sample application.yml
-##configurer la partie LDAP, apogee (urls de services) et userscredential
-mvn  spring-boot:run
+Si votre Tomcat est installé sur le chemin suivant : {tomcat\_path}=/usr/share/tomcat, il faut copier votre fichier esup-siscol-x.x.x.war dans le webapp pour son déploiement :
+
+```Shell
+cp target/esup-siscol-x.x.x.war {tomcat_path}/webapps/esup-siscol.war
 ```
 
-
-# Configuration
-
-## en mode Tomcat:
-```
-cp target/esup-siscol-0.1.11.jar {path}/tomcat/webapps
-unzip esup-siscol-0.1.11.jar -d esup-siscol
-cd esup-siscol/WEB-INF/classes/
-cp application.yml.sample application.yml
-```
-dans le fichier application.yml configurer la partie LDAP, apogee (urls de services) et userscredential
+<p class="callout success">Après déploiement, vous pourrez y accéder à l'adresse : http://localhost:8080/esup-siscol
+</p>
