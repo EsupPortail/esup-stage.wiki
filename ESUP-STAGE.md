@@ -22,7 +22,7 @@ git clone https://github.com/EsupPortail/esup-stage.git
 ```SQL
 CREATE DATABASE estage;
 CREATE USER 'esupstage_user'@'%' IDENTIFIED BY 'password';
-GRANT ALL PRIVILEGES ON estage.* TO 'esupstage_user'@'%' WITH GRANT OPTION;
+GRANT ALL PRIVILEGES ON estage.* TO 'esupstage_user'@'%';
 FLUSH PRIVILEGES;
 ```
 
@@ -32,6 +32,8 @@ FLUSH PRIVILEGES;
 
 > Pour importer votre base pStage d'une installation en production, vous devez réaliser un dump, ici le fichier :   
 > mysql-pstage-2022-01-25-16h00.sql.gz
+
+> Votre dump ne doit pas comporter de CREATE DATABASE ou USE DATABASE
 
 Les commandes suivantes permettent d'importer votre dump (pStage) dans votre base estage (ESUP STAGE) :
 
