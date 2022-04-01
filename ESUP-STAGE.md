@@ -97,6 +97,8 @@ appli.data_dir=/data_esup_stage
 
 ```
 
+> Remarque : il faut que l'utilisateur faisant tourner votre **Tomcat puisse avoir les droits en écriture sur le répertoire data_esup_stage**
+
 ### Compilation du projet
 
 ```Shell
