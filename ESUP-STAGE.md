@@ -99,7 +99,7 @@ appli.data_dir=/data_esup_stage
 
 ```Shell
 cd /opt/estage
-mvn -Pdev -Dmaven.test.skip=true clean package
+mvn -Dmaven.test.skip=true clean package
 ```
 
 ### Déploiement / Lancement de l'application
