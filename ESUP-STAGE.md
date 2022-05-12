@@ -71,7 +71,7 @@ appli.url=http://esupstage.monuniv.fr:8080/frontend/#/
 # logins des admin technique, séparés par des ; (utilisateurs à créer au 1er lancement pour paramétrer l'application)
 appli.admin_technique=xxx;yyy
 
-# identifiant pour l'accès au web services référentiel
+# identifiant pour l'accès au web services référentiel (cela correspond aux identifiants du WS esup-SIscol)
 referentiel.ws.login=root
 referentiel.ws.password=xxx
 # url du service LDAP
