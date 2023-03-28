@@ -87,9 +87,9 @@ appli.mailer.auth=true
 appli.mailer.username=username@monuniv.fr
 appli.mailer.password=xxx
 appli.mailer.from=from@monuniv.fr
+appli.mailer.disable_delivery=true
 # paramètres pour le développement, par défaut disable_delivery=false, delivery_address=null
 # si appli.mailer.disable_delivery=true alors l'envoi de mail est désactivé sinon si false alors l'envoi de mail est activé
-appli.mailer.disable_delivery=true
 appli.mailer.delivery_address=user@monuniv.fr
 # Permet de rediriger les mails vers une adresse mail. Si adresse mail renseignée alors les mails sont redirigés vers cette adresse. Si null alors les mails sont envoyés aux utilisateurs.
 
