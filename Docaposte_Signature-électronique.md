@@ -66,3 +66,15 @@ Exemple avec l'API de test de Docaposte
 ```
 [user@computer ~/tmp]$ openssl s_client -showcerts -connect demo-parapheur.dfast.fr:443 </dev/null 2>/dev/null|openssl x509 -outform PEM > demo-parapheur.pem
 ```
+2. Ajout au magasin trustore
+```shell
+[user@computer ~/tmp]$ keytool -keystore truststore.jks -storepass my_password \
+	-alias 'demo-parapheur' -import -noprompt -file demo-parapheur.pem
+Certificate was added to keystore
+[user@computer ~/tmp]$
+```
+5- Exporter votre truststore**
+Exporter ce fichier 'truststore.jks' vers votre serveur esup-stage et retenez le mot de passe de celui-ci.
+
+* Reporter cette config du truststore dans la variable 'CATALINA_OPTS' de votre tomcat (voir section suivante 'Lanceur Tomcat')
+* Reporter cette config du truststore dans la config d'esup-stage, voir les propriétés 'docaposte.truststore.\*' dans le fichier /etc/estage/estage.properties
