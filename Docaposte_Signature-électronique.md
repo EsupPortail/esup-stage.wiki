@@ -62,11 +62,11 @@ Si vous avez d'autres services HTTPS n'utilisant pas le CA de votre établisseme
 * importer ce fichier certificat manuellement dans le truststore
 
 Exemple avec l'API de test de Docaposte
-1. Récupérer le certificat
+a. Récupérer le certificat
 ```
 [user@computer ~/tmp]$ openssl s_client -showcerts -connect demo-parapheur.dfast.fr:443 </dev/null 2>/dev/null|openssl x509 -outform PEM > demo-parapheur.pem
 ```
-2. Ajout au magasin trustore
+b. Ajout au magasin trustore
 ```shell
 [user@computer ~/tmp]$ keytool -keystore truststore.jks -storepass my_password \
 	-alias 'demo-parapheur' -import -noprompt -file demo-parapheur.pem
@@ -80,3 +80,24 @@ Exporter ce fichier 'truststore.jks' vers votre serveur esup-stage et retenez le
 * Reporter cette config du truststore dans la config d'esup-stage, voir les propriétés 'docaposte.truststore.\*' dans le fichier /etc/estage/estage.properties
 
 # Lanceur Tomcat
+Le tomcat doit être lancé avec les paramètres indiquant les paramères le chargement du truststore.
+
+Votre fichier de configuration devra contenir les variables 'CATALINA_OPTS' de lancement suivante :
+
+* 'javax.net.ssl.trustStore' : chemin du fichier truststore
+* 'javax.net.ssl.trustStoreType' : type de magazin (JKS ou PKCS12)
+* 'javax.net.ssl.trustStorePassword' : mot de passe associé à votre fichier magazin truststore
+
+Exemple avec un apache-tomcat-9.0 packagé en Red Hat
+
+* /etc/sysconfig/tomcat9.0
+```shell
+...
+
+CATALINA_OPTS=" -Xms2048m -Xmx4096m ... -Djavax.net.ssl.trustStore=/etc/ssl/catalina.truststore -Djavax.net.ssl.trustStoreType=JKS -Djavax.net.ssl.trustStorePassword=my_password ... "
+```
+Exemple à partir d'un apache-tomcat binaire récupérer sur le site [Apache Tomcat](https://tomcat.apache.org/)
+
+* ${CATALINA_HOME}/bin/setenv.sh (fichier exécutable à créer si inexistant)Exemple à partir d'un apache-tomcat binaire récupérer sur le site [Apache Tomcat](https://tomcat.apache.org/)
+
+${CATALINA_HOME}/bin/setenv.sh (fichier exécutable à créer si inexistant)
