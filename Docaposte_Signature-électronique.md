@@ -63,4 +63,6 @@ Si vous avez d'autres services HTTPS n'utilisant pas le CA de votre établisseme
 
 Exemple avec l'API de test de Docaposte
 1. Récupérer le certificat
-`[user@computer ~/tmp]$ openssl s_client -showcerts -connect demo-parapheur.dfast.fr:443 </dev/null 2>/dev/null|openssl x509 -outform PEM > demo-parapheur.pem`
+```
+[user@computer ~/tmp]$ openssl s_client -showcerts -connect demo-parapheur.dfast.fr:443 </dev/null 2>/dev/null|openssl x509 -outform PEM > demo-parapheur.pem
+```
