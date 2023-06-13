@@ -27,7 +27,7 @@ cacrt-00
 cacrt-01
 ca.crt
 ```
-2. Créer/Importer la series des certificats issus du ca.crt dans un nouveau truststore**
+2. Créer/Importer la series des certificats issus du ca.crt dans un nouveau truststore
 ```shell
 [user@computer ~/tmp]$ ls -1 cacrt-* | while read item; do \
 	echo "Import un certificat de la chaine de certification '${item}' :"; \
@@ -40,7 +40,7 @@ Import un certificat de la chaine de certification 'cacrt-01' :
 Certificate was added to keystore
 [user@computer ~/tmp]$
 ```
-3. Vérifier le contenu du truststore**<br>
+3. Vérifier le contenu du truststore<br>
 ```shell
 [user@computer ~/tmp]$ keytool -list -v -keystore truststore.jks -storepass my_password \
 	| grep -C 5 'Entry type: trustedCertEntry' \
@@ -55,7 +55,7 @@ Issuer: ...
 Valid from: ...
 [user@computer ~/tmp]$
 ```
-4. Ajouter un autre service avec son certificat public**<br>
+4. Ajouter un autre service avec son certificat public<br>
 Si vous avez d'autres services HTTPS n'utilisant pas le CA de votre établissement, vous pouvez importer le certificat de service externe dans votre truststore.
 
 * récupérer le certificat de ce service externe
@@ -80,7 +80,7 @@ Exporter ce fichier 'truststore.jks' vers votre serveur esup-stage et retenez le
 * Reporter cette config du truststore dans la config d'esup-stage, voir les propriétés 'docaposte.truststore.\*' dans le fichier /etc/estage/estage.properties
 
 # Lanceur Tomcat
-Le tomcat doit être lancé avec les paramètres indiquant les paramères le chargement du truststore.
+Le tomcat doit être lancé avec les paramètres indiquant les paramètres de chargement du truststore.
 
 Votre fichier de configuration devra contenir les variables 'CATALINA_OPTS' de lancement suivante :
 
@@ -98,6 +98,21 @@ CATALINA_OPTS=" -Xms2048m -Xmx4096m ... -Djavax.net.ssl.trustStore=/etc/ssl/cata
 ```
 Exemple à partir d'un apache-tomcat binaire récupérer sur le site [Apache Tomcat](https://tomcat.apache.org/)
 
-* ${CATALINA_HOME}/bin/setenv.sh (fichier exécutable à créer si inexistant)Exemple à partir d'un apache-tomcat binaire récupérer sur le site [Apache Tomcat](https://tomcat.apache.org/)
+* ${CATALINA_HOME}/bin/setenv.sh (fichier exécutable à créer si inexistant)
+```shell
+...
 
-${CATALINA_HOME}/bin/setenv.sh (fichier exécutable à créer si inexistant)
+# TOMCAT > MEMOIRE
+export CATALINA_OPTS="$CATALINA_OPTS -Xms2048m -Xmx4096m"
+...
+# TOMCAT > TRUSTSTORE certificats acceptés
+export CATALINA_OPTS="$CATALINA_OPTS -Djavax.net.ssl.trustStore=/etc/ssl/catalina.truststore"
+export CATALINA_OPTS="$CATALINA_OPTS -Djavax.net.ssl.trustStoreType=JKS"
+export CATALINA_OPTS="$CATALINA_OPTS -Djavax.net.ssl.trustStorePassword=my_password"
+```
+Vérifier que les variables sont bien chargées après le redémarrage du tomcat
+```shell
+[root@server ~]# ps aux | grep tomcat 
+tomcat ... /usr/bin/java ... -Djavax.net.ssl.trustStore=/etc/ssl/catalina.truststore -Djavax.net.ssl.trustStoreType=JKS -Djavax.net.ssl.trustStorePassword=my_password ...
+[root@server ~]# 
+```
