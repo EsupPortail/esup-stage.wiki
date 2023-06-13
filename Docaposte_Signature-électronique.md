@@ -116,3 +116,40 @@ Vérifier que les variables sont bien chargées après le redémarrage du tomcat
 tomcat ... /usr/bin/java ... -Djavax.net.ssl.trustStore=/etc/ssl/catalina.truststore -Djavax.net.ssl.trustStoreType=JKS -Djavax.net.ssl.trustStorePassword=my_password ...
 [root@server ~]# 
 ```
+
+# Module Docaposte
+Pour le module "Docaposte" intégrer dans [esup-stage](https://github.com/EsupPortail/esup-stage/), le service "Docaposte" via l'organisme certificateur (Certinomis, ChamberSign, ...) vous a normalement fourni un fichier avec l'extension '.p12' (au format PKCS12) nécessaire à l'authentification auprès du service.
+
+Tout d'abord, il faut vérifier la validité de ce fichier 'certificat.p12' qui doit contenir la clé privée d'authentification et les certificats publiques associés.
+
+* vérification de la présence d'une clé privée valide dans le fichier 'certificat.p12':Pour le module "Docaposte" intégrer dans [esup-stage](https://github.com/EsupPortail/esup-stage/), le service "Docaposte" via l'organisme certificateur (Certinomis, ChamberSign, ...) vous a normalement fourni un fichier avec l'extension '.p12' (au format PKCS12) nécessaire à l'authentification auprès du service.
+Tout d'abord, il faut vérifier la validité de ce fichier 'certificat.p12' qui doit contenir la clé privée d'authentification et les certificats publiques associés.
+
+* Vérification de la présence d'une clé privée valide dans le fichier 'certificat.p12':
+```shell
+[root@server ~]# keytool -list -v -keystore /data/certificat.p12 -storepass my_password \
+	| grep -C 6 '^Entry type: PrivateKeyEntry' \
+	| grep -E '^(Alias name|Creation date|Entry type|Owner|Issuer|Valid from):'
+Alias name: 1
+Creation date: May 16, 2023
+Entry type: PrivateKeyEntry
+Owner: ...
+Issuer: ...
+Valid from: Tue Nov 22 08:12:07 CET 2022 until: Thu Nov 21 08:12:07 CET 2024
+[root@server ~]# 
+```
+* Vérification de la présence des certificats publiques présent dans le fichier 'certificat.p12' :
+```shell
+[root@server ~]# openssl pkcs12 -in certificat.p12 -out docaposte.crt -nodes
+Enter Import Password: *****
+[root@server ~]# cat docaposte.crt
+...
+-----BEGIN CERTIFICATE-----
+...
+-----END CERTIFICATE-----
+...
+-----BEGIN CERTIFICATE-----
+...
+-----END CERTIFICATE-----
+[root@server ~]# 
+```
