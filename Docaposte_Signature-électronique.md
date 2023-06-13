@@ -27,7 +27,7 @@ cacrt-00
 cacrt-01
 ca.crt
 ```
-2- Créer/Importer la series des certificats issus du ca.crt dans un nouveau truststore**
+2. Créer/Importer la series des certificats issus du ca.crt dans un nouveau truststore**
 ```shell
 [user@computer ~/tmp]$ ls -1 cacrt-* | while read item; do \
 	echo "Import un certificat de la chaine de certification '${item}' :"; \
@@ -40,7 +40,7 @@ Import un certificat de la chaine de certification 'cacrt-01' :
 Certificate was added to keystore
 [user@computer ~/tmp]$
 ```
-3- Vérifier le contenu du truststore**
+3. Vérifier le contenu du truststore**
 ```shell
 [user@computer ~/tmp]$ keytool -list -v -keystore truststore.jks -storepass my_password \
 	| grep -C 5 'Entry type: trustedCertEntry' \
@@ -55,7 +55,7 @@ Issuer: ...
 Valid from: ...
 [user@computer ~/tmp]$
 ```
-4- Ajouter un autre service avec son certificat publique
+4. Ajouter un autre service avec son certificat public**
 Si vous avez d'autres services HTTPS n'utilisant pas le CA de votre établissement, vous pouvez importer le certificat de service externe dans votre truststore.
 
 * récupérer le certificat de ce service externe
