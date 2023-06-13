@@ -120,10 +120,10 @@ tomcat ... /usr/bin/java ... -Djavax.net.ssl.trustStore=/etc/ssl/catalina.trusts
 # Module Docaposte
 Pour le module "Docaposte" intégrer dans [esup-stage](https://github.com/EsupPortail/esup-stage/), le service "Docaposte" via l'organisme certificateur (Certinomis, ChamberSign, ...) vous a normalement fourni un fichier avec l'extension '.p12' (au format PKCS12) nécessaire à l'authentification auprès du service.
 
-Tout d'abord, il faut vérifier la validité de ce fichier 'certificat.p12' qui doit contenir la clé privée d'authentification et les certificats publiques associés.
+Tout d'abord, il faut vérifier la validité de ce fichier 'certificat.p12' qui doit contenir la clé privée d'authentification et les certificats publics associés.
 
-* vérification de la présence d'une clé privée valide dans le fichier 'certificat.p12':Pour le module "Docaposte" intégrer dans [esup-stage](https://github.com/EsupPortail/esup-stage/), le service "Docaposte" via l'organisme certificateur (Certinomis, ChamberSign, ...) vous a normalement fourni un fichier avec l'extension '.p12' (au format PKCS12) nécessaire à l'authentification auprès du service.
-Tout d'abord, il faut vérifier la validité de ce fichier 'certificat.p12' qui doit contenir la clé privée d'authentification et les certificats publiques associés.
+* Vérification de la présence d'une clé privée valide dans le fichier 'certificat.p12': Pour le module "Docaposte" intégrer dans [esup-stage](https://github.com/EsupPortail/esup-stage/), le service "Docaposte" via l'organisme certificateur (Certinomis, ChamberSign, ...) vous a normalement fourni un fichier avec l'extension '.p12' (au format PKCS12) nécessaire à l'authentification auprès du service.
+Tout d'abord, il faut vérifier la validité de ce fichier 'certificat.p12' qui doit contenir la clé privée d'authentification et les certificats publics associés.
 
 * Vérification de la présence d'une clé privée valide dans le fichier 'certificat.p12':
 ```shell
@@ -138,7 +138,7 @@ Issuer: ...
 Valid from: Tue Nov 22 08:12:07 CET 2022 until: Thu Nov 21 08:12:07 CET 2024
 [root@server ~]# 
 ```
-* Vérification de la présence des certificats publiques présent dans le fichier 'certificat.p12' :
+* Vérification de la présence des certificats publics présents dans le fichier 'certificat.p12' :
 ```shell
 [root@server ~]# openssl pkcs12 -in certificat.p12 -out docaposte.crt -nodes
 Enter Import Password: *****
