@@ -19,3 +19,24 @@ Nous allons pour cela créer un fichier truststore avec la chaine de certificat 
 * récupérer le fichier ca.crt de l'AC de votre établissement
 
 Pour l'exemple de création du truststore, nous avons pris le mot de passe 'my_password' mais ceci reste à votre libre choix.
+1. Découper la chaîne des certificats publics contenu dans le fichier ca.crt**
+```shell
+[user@computer ~/tmp]$ csplit -s -z -f cacrt- ca.crt '/-----BEGIN CERTIFICATE-----/' '{*}'
+[user@computer ~/tmp]$ ls -1
+cacrt-00
+cacrt-01
+ca.crt
+```
+2- Créer/Importer la series des certificats issus du ca.crt dans un nouveau truststore**
+```shell
+[user@computer ~/tmp]$ ls -1 cacrt-* | while read item; do \
+	echo "Import un certificat de la chaine de certification '${item}' :"; \
+	keytool -keystore truststore.jks -storepass my_password \
+		-alias ${item} -import -noprompt -file ${item}; \
+  done
+Import un certificat de la chaine de certification 'cacrt-00' :
+Certificate was added to keystore
+Import un certificat de la chaine de certification 'cacrt-01' :
+Certificate was added to keystore
+[user@computer ~/tmp]$
+```
