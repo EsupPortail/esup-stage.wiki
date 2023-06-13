@@ -40,3 +40,27 @@ Import un certificat de la chaine de certification 'cacrt-01' :
 Certificate was added to keystore
 [user@computer ~/tmp]$
 ```
+3- Vérifier le contenu du truststore**
+```shell
+[user@computer ~/tmp]$ keytool -list -v -keystore truststore.jks -storepass my_password \
+	| grep -C 5 'Entry type: trustedCertEntry' \
+	| grep -E '^(Alias name|Entry type|Issuer|Valid from):'
+Alias name: cacrt-00
+Entry type: trustedCertEntry
+Issuer: ...
+Valid from: ...
+Alias name: cacrt-01
+Entry type: trustedCertEntry
+Issuer: ...
+Valid from: ...
+[user@computer ~/tmp]$
+```
+4- Ajouter un autre service avec son certificat publique**
+Si vous avez d'autres services HTTPS n'utilisant pas le CA de votre établissement, vous pouvez importer le certificat de service externe dans votre truststore.
+
+* récupérer le certificat de ce service externe
+* importer ce fichier certificat manuellement dans le truststore
+
+Exemple avec l'API de test de Docaposte
+1. Récupérer le certificat
+`[user@computer ~/tmp]$ openssl s_client -showcerts -connect demo-parapheur.dfast.fr:443 </dev/null 2>/dev/null|openssl x509 -outform PEM > demo-parapheur.pem`
