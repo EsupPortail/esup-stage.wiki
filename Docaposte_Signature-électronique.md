@@ -73,7 +73,7 @@ Exemple avec l'API de test de Docaposte
 Certificate was added to keystore
 [user@computer ~/tmp]$
 ```
-5- Exporter votre truststore**
+5. Exporter votre truststore
 Exporter ce fichier 'truststore.jks' vers votre serveur esup-stage et retenez le mot de passe de celui-ci.
 
 * Reporter cette config du truststore dans la variable 'CATALINA_OPTS' de votre tomcat (voir section suivante 'Lanceur Tomcat')
