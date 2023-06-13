@@ -40,7 +40,7 @@ Import un certificat de la chaine de certification 'cacrt-01' :
 Certificate was added to keystore
 [user@computer ~/tmp]$
 ```
-3. Vérifier le contenu du truststore**
+3. Vérifier le contenu du truststore**<br>
 ```shell
 [user@computer ~/tmp]$ keytool -list -v -keystore truststore.jks -storepass my_password \
 	| grep -C 5 'Entry type: trustedCertEntry' \
@@ -55,7 +55,7 @@ Issuer: ...
 Valid from: ...
 [user@computer ~/tmp]$
 ```
-4. Ajouter un autre service avec son certificat public**
+4. Ajouter un autre service avec son certificat public**<br>
 Si vous avez d'autres services HTTPS n'utilisant pas le CA de votre établissement, vous pouvez importer le certificat de service externe dans votre truststore.
 
 * récupérer le certificat de ce service externe
@@ -73,8 +73,10 @@ Exemple avec l'API de test de Docaposte
 Certificate was added to keystore
 [user@computer ~/tmp]$
 ```
-5. Exporter votre truststore
+5. Exporter votre truststore<br>
 Exporter ce fichier 'truststore.jks' vers votre serveur esup-stage et retenez le mot de passe de celui-ci.
 
 * Reporter cette config du truststore dans la variable 'CATALINA_OPTS' de votre tomcat (voir section suivante 'Lanceur Tomcat')
 * Reporter cette config du truststore dans la config d'esup-stage, voir les propriétés 'docaposte.truststore.\*' dans le fichier /etc/estage/estage.properties
+
+# Lanceur Tomcat
