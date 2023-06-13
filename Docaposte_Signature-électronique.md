@@ -153,3 +153,19 @@ Enter Import Password: *****
 -----END CERTIFICATE-----
 [root@server ~]# 
 ```
+# Paramétrage dans ESUP-Stage
+Dans le fichier /etc/estage/estage.properties du serveur ESUP-Stage, complétez les informations suivantes : 
+```properties
+# uri vers le webservice Docaposte
+docaposte.uri=https://demo-parapheur.dfast.fr/parapheur-soap/soap/v1/Documents
+# numéro siren fourni par Docaposte
+docaposte.siren=0123456789
+# chemin absolu du fichier .p12
+docaposte.keystore.path=/data/certificat.p12
+# mot de passe permettant la lecture du fichier p12
+docaposte.keystore.password=xxx
+# chemin absolu du fichier .pks
+docaposte.truststore.path=/data/ProductionFAST.jks
+# mot de passe permettant la lecture du fichier jks
+docaposte.truststore.password=xxx
+```
