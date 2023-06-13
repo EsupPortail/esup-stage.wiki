@@ -55,7 +55,7 @@ Issuer: ...
 Valid from: ...
 [user@computer ~/tmp]$
 ```
-4- Ajouter un autre service avec son certificat publique**
+4- Ajouter un autre service avec son certificat publique
 Si vous avez d'autres services HTTPS n'utilisant pas le CA de votre établissement, vous pouvez importer le certificat de service externe dans votre truststore.
 
 * récupérer le certificat de ce service externe
