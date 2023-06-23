@@ -118,7 +118,7 @@ tomcat ... /usr/bin/java ... -Djavax.net.ssl.trustStore=/etc/ssl/catalina.trusts
 ```
 
 # Module Docaposte
-Pour le module "Docaposte" intégrer dans [esup-stage](https://github.com/EsupPortail/esup-stage/), le service "Docaposte" via l'organisme certificateur (Certinomis, ChamberSign, ...) vous a normalement fourni un fichier avec l'extension '.p12' (au format PKCS12) nécessaire à l'authentification auprès du service.
+Pour le module "Docaposte" intégré dans [esup-stage](https://github.com/EsupPortail/esup-stage/), le service "Docaposte" via l'organisme certificateur (Certinomis, ChamberSign, ...) vous a normalement fourni un fichier avec l'extension '.p12' (au format PKCS12) nécessaire à l'authentification auprès du service.
 
 Tout d'abord, il faut vérifier la validité de ce fichier 'certificat.p12' qui doit contenir la clé privée d'authentification et les certificats publics associés.
 
