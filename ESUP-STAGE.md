@@ -48,7 +48,7 @@ cat /opt/estage/src/main/resources/db/changelog/init-changelog.sql | mysql -u es
 cd /etc
 mkdir estage
 cd estage
-cp /opt/estage/etc/estage/estage-example.properties estage.properties
+cp /opt/esup-stage/etc/estage/estage-example.properties estage.properties
 ```
 
 Modifier le fichier de configuration
