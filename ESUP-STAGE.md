@@ -104,7 +104,7 @@ appli.data_dir=/data_esup_stage
 ### Compilation du projet
 
 ```Shell
-cd /opt/estage
+cd /opt/esup-stage
 mvn -Dmaven.test.skip=true clean package
 ```
 
