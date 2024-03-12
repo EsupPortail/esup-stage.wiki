@@ -12,7 +12,6 @@ GitHub
 <https://github.com/EsupPortail/esup-siscol>
 
 Documentation d'installation
-
 * [Prérequis](Prérequis) 
 * [ESUP-SISCOL](ESUP-SISCOL)
 * [ESUP-STAGE](ESUP-STAGE) 
