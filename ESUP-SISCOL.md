@@ -79,7 +79,7 @@ server:
     include-stacktrace: always
    
 app:
-  ldap:
+ ldap:
     stringFilterTeacher: (|(eduPersonAffiliation=teacher)(eduPersonAffiliation=faculty))
     stringFilterStudent: (eduPersonAffiliation=student)
     stringFilterStaff: (eduPersonAffiliation=staff)
@@ -89,7 +89,7 @@ app:
     repoStringFilterStudentByNumEtu: (&(eduPersonAffiliation=student)(numlEtu={0}))
     dnPeople: ou=people
     
-  apogee:
+ apogee:
     startYearMonth: 09
     startYearDay: 01
     universityCode: UPN
@@ -101,7 +101,7 @@ app:
       referentielMetier: http://wsapogee.monuniv.fr/aws/services/ReferentielMetier
       offreFormationMetier: http://wsapogee.monuniv.fr/aws/services/OffreFormationMetier
     
-credential:
+ credential:
   userscredential:
     root:
       username: root
@@ -119,7 +119,7 @@ credential:
       - USER_APOGEE
       - ADMIN
 
-cache:
+ cache:
     # Chargement au demarrage des caches
     onStartup:
         # Active ou non, par defaut : false
