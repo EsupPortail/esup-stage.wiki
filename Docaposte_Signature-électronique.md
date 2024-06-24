@@ -183,7 +183,11 @@ Dans Fast, vous avez la possibilité de contrôler la bonne transmission des mé
 * Preuve => Cliquez sur un document dans la rubrique "A signer(OTP) puis en bas de page vous verrez le lien "Preuve". Dans une des pages s'afficheront les métadonnées.
 * OTP => Cliquez sur un document dans la rubrique "A signer(OTP) puis en bas de page vous verrez le lien "OTP". Seront affichées toutes les métadonnées disponibles. Si l'étape de signature associée à l'OTP n'a pas encore été dépassée, vous pouvez modifier manuellement les métadonnées. Cela est utile en cas d'erreur de saisi dans ESUP-Stage.
 
+## Certificat personnel
 Il est possible de faire signer une convention avec le certificat personnel d'un utilisateur. Pour ce faire, vous devez choisir dans le paramétrage du centre de gestion le paramètre "Signature serveur". Dans Fast, vous devez renseigner à l'étape de signature concernée le paramètre Signature.
-Exemple de workflow avec 4 signatures OTP et une signature avec un certificat personnel (seconde ligne après le paramètre "Ajout des métadonnées")
+Exemple de paramétrage d'un centre de gestion avec un workflow incluant une signature personnel (signature de l'étudiant) :
+![image](https://github.com/EsupPortail/esup-stage/assets/127086660/001a98b2-ec5e-4a2c-b24e-b6a0911f6196)
+
+Même exemple de workflow avec 4 signatures OTP et une signature avec un certificat personnel du côté de Fast
 ![image](https://github.com/EsupPortail/esup-stage/assets/127086660/366f4814-a881-435b-9fcd-57195695b1bd)
 
