@@ -137,7 +137,7 @@ rm -f apache-maven-3.6.2-bin.tar.gz
 
 L'installation et la sécurisation de votre base de donnée ne sont pas décrites dans cette documentation.
 
-La création de la base et d'un utilisateur sont décrit dans la partie [La base de donnée](#bkmrk-import-de-la-base-de)
+La création de la base et d'un utilisateur sont décrit dans la partie [La base de donnée](https://github.com/EsupPortail/esup-stage/wiki/ESUP-STAGE#la-base-de-donn%C3%A9e)
 
 #### 5. Installation du projet Esup-SIscol
 
