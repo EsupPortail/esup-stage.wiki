@@ -11,6 +11,10 @@ GitHub
 
 <https://github.com/EsupPortail/esup-siscol>
 
+Liste de diffusion
+
+esup-stage@esup-portail.org : https://listes.esup-portail.org/sympa/info/esup-stage
+
 Documentation d'installation
 * [Prérequis](Prérequis) 
 * [ESUP-SISCOL](ESUP-SISCOL)
