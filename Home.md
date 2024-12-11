@@ -1,21 +1,41 @@
 ![ESUP STAGE LOGO](https://github.com/EsupPortail/esup-stage/blob/main/logo-esup-stage.png)
 
-ESUP STAGE est la refonte de l'application pStage. L'application a été complètement réécrite pour reprendre et améliorer les grandes et fonctionnalités : produire une convention de stage et ses avenants dans le cadre d'un processus de validation adapté. 
+## 🎓 Gestion Moderne des Conventions de Stage pour l'Enseignement Supérieur
 
+ESUP-Stage est une application web nouvelle génération conçue pour simplifier la gestion des stages dans les établissements d'enseignement supérieur.
 
-Le projet est composé de 2 applications. L'application ESUP Stage dépend de l'application ESUP SIScol qui a pour fonction de se connecter à l'annuaire LDAP et au SI de Scolarité. Pour l'instant, l'application ESUP SIScol se connecte au Web Service Apogée et dépend donc du fonctionnement du WebService Apogée pour récupérer les informations de scolarité de l'étudiant.
+### 🚀 Fonctionnalités Principales
 
-GitHub
+- **Création de Conventions** : Processus complet de génération et de validation des conventions de stage
+- **Intégration Système** : Compatible avec les infrastructures universitaires existantes
+- **Personnalisation** : Configuration adaptable aux besoins spécifiques de chaque établissement
 
-<https://github.com/EsupPortail/esup-stage>
+### 🔗 Interconnexions
 
-<https://github.com/EsupPortail/esup-siscol>
+- Intégration LDAP
+- Compatibilité Apogée
+- Développement en cours pour Pégase
 
-Liste de diffusion
+### 📦 Partie du Consortium
 
-esup-stage@esup-portail.org : https://listes.esup-portail.org/sympa/info/esup-stage
+Développée et maintenue dans le cadre du consortium [ESUP Portail](https://www.esup-portail.org/catalogue-des-services)
 
-Documentation d'installation
+---
+
+### Lien vers le code source des applications
+L'application ESUP-Stage se compose de deux applications que sont : 
+* ESUP-Stage : <https://github.com/EsupPortail/esup-stage>
+* ESUP-SIscol : <https://github.com/EsupPortail/esup-siscol>
+
+---
+
+### Liste de diffusion
+https://listes.esup-portail.org/sympa/info/esup-stage
+Cette liste permet de nous faire parvenir vos retours et d'échanger avec les autres établissements utilisateurs de l'application.
+
+---
+
+### Documentation d'installation
 * [Prérequis](Prérequis) 
 * [ESUP-SISCOL](ESUP-SISCOL)
 * [ESUP-STAGE](ESUP-STAGE) 
