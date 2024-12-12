@@ -6,9 +6,12 @@
 ---
 
 ## Version(s) à venir<br>
-* Page d'erreur personnalisée - Gestion des cas ou favicon et logo possiblement null
-* A la connexion : récupération du nom et prénom depuis le LDAP au lieu de pointer sur le retour du CAS
+**ESUP-Stage**<br>
+- Page d'erreur personnalisée - Gestion des cas ou favicon et logo possiblement null
+- A la connexion : récupération du nom et prénom depuis le LDAP au lieu de pointer sur le retour du CAS<br>
 
+**ESUP-SIScol**<br>
+- RAS
 ---
 
 ## Releases passées<br>
