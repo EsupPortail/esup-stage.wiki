@@ -36,7 +36,7 @@ L'application ESUP-Stage se compose de deux applications que sont :
 ---
 
 ### Liste de diffusion<br>
-https://listes.esup-portail.org/sympa/info/esup-stage
+https://listes.esup-portail.org/sympa/info/esup-stage<br>
 Cette liste permet de nous faire parvenir vos retours et d'échanger avec les autres établissements utilisateurs de l'application.
 
 ---
