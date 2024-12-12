@@ -6,7 +6,8 @@
 ---
 
 ## Version(s) à venir<br>
-En cours d'étude
+* Page d'erreur personnalisée - Gestion des cas ou favicon et logo possiblement null
+* A la connexion : récupération du nom et prénom depuis le LDAP au lieu de pointer sur le retour du CAS
 
 ---
 
