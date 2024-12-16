@@ -24,7 +24,7 @@ Bonjour, utilisateur anonyme.<br>
 $ENDIF<br>
 
 **4. La structure $IF ... $FI**<br>
-Cela encadre une condition. Si la condition est vraie (c'est-à-dire que _convention.montantGratification_ n'est pas vide), le contenu placé entre $IF et $ENDIF sera affiché.<br>
+Cela encadre une condition. Si la condition est vraie, le contenu placé entre $IF et $ENDIF sera affiché.<br>
 
 **5. Opérateurs logiques**<br>
 ![image](https://github.com/user-attachments/assets/fe18f0b8-1f06-4c17-813e-bc8868b60c62)
