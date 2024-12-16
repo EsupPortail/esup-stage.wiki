@@ -47,6 +47,6 @@ Cette liste permet de nous faire parvenir vos retours et d'échanger avec les au
 * [ESUP-STAGE](ESUP-STAGE) 
 * [Docaposte_Signature électronique](Docaposte_Signature-électronique)
 
-Autres documents
+### Autres documents
 * [Processus-de-création-d'un-utilisateur](Processus-de-création-d'un-utilisateur)
 * [Gestion des conditions dans les modèles (templates) de convention](https://github.com/EsupPortail/esup-stage/wiki/Gestion-des-conditions-dans-les-templates)
