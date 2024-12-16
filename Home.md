@@ -8,7 +8,7 @@ ESUP-Stage est une application web nouvelle génération conçue pour simplifier
 
 - **Création de Conventions** : Processus complet de génération et de validation des conventions de stage
 - **Intégration Système** : Compatible avec les infrastructures universitaires existantes
-- **Personnalisation** : Configuration adaptable aux besoins spécifiques de chaque établissement
+- **Personnalisation** : Configuration souple et adaptable via l'interface utilisateur
 
 ### 🔗 Interconnexions
 
