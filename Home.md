@@ -23,7 +23,7 @@ Développée et maintenue dans le cadre du consortium [ESUP Portail](https://www
 ---
 
 ### Liste des changements<br>
-[Suivi des changements à venir et passés](https://github.com/EsupPortail/esup-stage/wiki/Liste-des-changements)<br>
+[Suivi des changements à venir et passés](https://github.com/EsupPortail/esup-stage/blob/main/Changelog.md)<br>
 La liste des changements vous permettra de suivre l'évolution des applications ainsi que les corrections et évolutions associées.
 
 ---
